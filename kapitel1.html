@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAPITEL 1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="screen active">
+    <div class="box narrow">
+      <p class="muted">KAPITEL 1</p>
+      <div class="code-display">42**9</div>
+      <div id="keypad-display" class="keypad-screen"></div>
+      <div class="keypad-grid">
+        <button type="button" class="btn pad-btn" data-digit="1">1</button>
+        <button type="button" class="btn pad-btn" data-digit="2">2</button>
+        <button type="button" class="btn pad-btn" data-digit="3">3</button>
+        <button type="button" class="btn pad-btn" data-digit="4">4</button>
+        <button type="button" class="btn pad-btn" data-digit="5">5</button>
+        <button type="button" class="btn pad-btn" data-digit="6">6</button>
+        <button type="button" class="btn pad-btn" data-digit="7">7</button>
+        <button type="button" class="btn pad-btn" data-digit="8">8</button>
+        <button type="button" class="btn pad-btn" data-digit="9">9</button>
+        <button type="button" class="btn pad-btn" data-action="clear">Löschen</button>
+        <button type="button" class="btn pad-btn" data-digit="0">0</button>
+        <button type="button" class="btn pad-btn" data-action="confirm">Bestätigen</button>
+      </div>
+      <p id="standalone-msg" class="msg"></p>
+    </div>
+  </main>
+  <script>
+    let val = "";
+    const disp = document.getElementById("keypad-display");
+    const msg = document.getElementById("standalone-msg");
+    document.querySelectorAll(".pad-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const d = b.dataset.digit;
+        const act = b.dataset.action;
+        if (d !== undefined && val.length < 6) {
+          val += d;
+          disp.textContent = val;
+        } else if (act === "clear") {
+          val = "";
+          disp.textContent = "";
+          msg.textContent = "";
+        } else if (act === "confirm") {
+          if (val === "06") {
+            msg.textContent = "Kapitel 1 geschafft!";
+          } else {
+            msg.textContent = "Falscher Code.";
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SCHNITZELJAGD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. ZUGANGSSPERRE (Passwort: 7) -->
+  <section id="gate-screen" class="screen active">
+    <div class="box narrow">
+      <img id="gate-img" class="custom-img hidden" src="" alt="" />
+      <h1 class="title">ZUGANG</h1>
+      <form id="gate-form" class="stack">
+        <input type="password" id="gate-password" placeholder="Passwort" autocomplete="off" required />
+        <button type="submit" class="btn">Bestätigen</button>
+      </form>
+      <p id="gate-error" class="msg err"></p>
+    </div>
+  </section>
+
+  <!-- 2. ANMELDUNG & REGISTRIERUNG -->
+  <section id="auth-screen" class="screen">
+    <div class="box narrow">
+      <img id="auth-img" class="custom-img hidden" src="" alt="" />
+
+      <div class="tabs">
+        <button type="button" id="tab-login" class="btn tab active">Login</button>
+        <button type="button" id="tab-register" class="btn tab">Registrieren</button>
+      </div>
+
+      <!-- LOGIN: Benutzername oder E-Mail + Passwort -->
+      <form id="login-form" class="auth-form active stack">
+        <input type="text" id="login-identifier" placeholder="Benutzername oder E-Mail" required />
+        <input type="password" id="login-password" placeholder="Passwort" required />
+        <button type="submit" class="btn">Einloggen</button>
+      </form>
+
+      <!-- REGISTRIERUNG: Benutzername + E-Mail + Passwort -->
+      <form id="register-form" class="auth-form stack">
+        <input type="text" id="reg-username" placeholder="Benutzername" required />
+        <input type="email" id="reg-email" placeholder="E-Mail-Adresse" required />
+        <input type="password" id="reg-password" placeholder="Passwort (min. 6 Zeichen)" minlength="6" required />
+        <button type="submit" class="btn">Account anlegen</button>
+      </form>
+
+      <p id="auth-error" class="msg err"></p>
+    </div>
+  </section>
+
+  <!-- 3. HAUPTMENÜ -->
+  <section id="menu-screen" class="screen">
+    <div class="box wide">
+      <div class="top-bar">
+        <div>
+          <h1 class="title">HAUPTMENÜ</h1>
+          <div id="user-meta" class="muted">-</div>
+        </div>
+        <img id="menu-img" class="custom-img custom-img-sm hidden" src="" alt="" />
+      </div>
+
+      <nav class="menu-nav">
+        <button type="button" id="btn-nav-game" class="btn nav-btn active" data-panel="panel-game">Spiel</button>
+        <button type="button" id="btn-nav-rules" class="btn nav-btn" data-panel="panel-rules">Regeln</button>
+        <button type="button" id="btn-nav-lb" class="btn nav-btn" data-panel="panel-leaderboard">Leaderboard</button>
+        <button type="button" id="btn-nav-settings" class="btn nav-btn" data-panel="panel-settings">Einstellungen</button>
+      </nav>
+
+      <!-- SPIEL -->
+      <div id="panel-game" class="panel active">
+        <img id="game-img" class="custom-img hidden" src="" alt="" />
+        <div id="game-start-view" class="stack">
+          <p class="muted">Aktueller Stand: Kapitel <span id="current-chapter-display">1</span></p>
+          <button type="button" id="btn-start-game" class="btn">Spiel starten</button>
+        </div>
+
+        <div id="game-chapter-view" class="hidden stack">
+          <div id="chapter-slot"></div>
+          <p id="chapter-feedback" class="msg"></p>
+          <button type="button" id="btn-next-chapter" class="btn hidden">Weiter zum nächsten Kapitel</button>
+        </div>
+      </div>
+
+      <!-- REGELN -->
+      <div id="panel-rules" class="panel">
+        <img id="rules-img" class="custom-img hidden" src="" alt="" />
+        <div class="stack">
+          <p class="muted">1. Löse die Kapitel nacheinander. Für jedes Kapitel zählt die Zeit ab dem ersten Öffnen der jeweiligen Kapitel-Seite bis zur richtigen Lösung.</p>
+          <p class="muted">2. Im Gesamt-Leaderboard zählt zuerst das höchste erreichte Kapitel, bei Gleichstand die kürzeste aufaddierte Kapitelzeit.</p>
+          <p class="muted">3. Keine Gewalt, kein Vandalismus und keine gefährlichen Aktionen an realen Orten. Bei Hängern lieber kurz durchatmen oder nachfragen.</p>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div id="panel-leaderboard" class="panel">
+        <img id="leaderboard-img" class="custom-img hidden" src="" alt="" />
+        <div class="stack">
+          <div class="tabs">
+            <button type="button" id="btn-lb-overall" class="btn tab active">Gesamt</button>
+            <button type="button" id="btn-lb-chapter" class="btn tab">Kapitel</button>
+          </div>
+
+          <div id="lb-overall-view">
+            <div id="lb-overall-list"></div>
+          </div>
+
+          <div id="lb-chapter-view" class="hidden stack">
+            <label class="field-label">
+              <span>KAPITEL WÄHLEN (1–20)</span>
+              <select id="lb-chapter-select"></select>
+            </label>
+            <div id="lb-chapter-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EINSTELLUNGEN -->
+      <div id="panel-settings" class="panel">
+        <img id="settings-img" class="custom-img hidden" src="" alt="" />
+        <div class="stack">
+          <button type="button" id="btn-toggle-whitemode" class="btn">Whitemode: AUS</button>
+
+          <label class="field-label">
+            <span>MEDIENLAUTSTÄRKE: <strong id="volume-value">80%</strong></span>
+            <input type="range" id="volume-slider" min="0" max="100" value="80" />
+          </label>
+
+          <button type="button" id="logout-btn" class="btn">Ausloggen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
