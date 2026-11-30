@@ -104,18 +104,6 @@ document.getElementById("volume-slider").addEventListener("input", (e) => {
 // ==========================================
 // 4. ZUGANGSSPERRE (PASSWORT: 7)
 // ==========================================
-const GATE_HASH = "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451";
-
-async function sha256(text) {
-  if (window.crypto && window.crypto.subtle) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(buf))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
-  }
-  return text;
-}
-
 const gateScreen = document.getElementById("gate-screen");
 const authScreen = document.getElementById("auth-screen");
 const menuScreen = document.getElementById("menu-screen");
@@ -128,14 +116,16 @@ function showScreen(target) {
 
 document.getElementById("gate-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const pw = document.getElementById("gate-password").value.trim();
+  const pwInput = document.getElementById("gate-password");
   const errEl = document.getElementById("gate-error");
+  const pw = pwInput.value.trim();
 
-  if ((await sha256(pw)) === GATE_HASH || pw === "7") {
+  if (pw === "7") {
     gateUnlocked = true;
     sessionStorage.setItem("hunt_gate_ok", "1");
     errEl.textContent = "";
-    routeUser(auth.currentUser);
+    pwInput.value = "";
+    await routeUser(auth.currentUser);
   } else {
     errEl.textContent = "Falsches Passwort.";
   }
